@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="heading"><div><p class="eyebrow">DASHBOARD</p><h1>Monitoring ECG</h1><p class="muted">Pemantauan prototipe secara online</p></div><div class="status">● SERVER ONLINE</div></div>
+<div class="grid">
+<section class="card"><h2>Tambah pasien demo</h2><form method="post" action="/patients"><label>Kode demo</label><input name="code" placeholder="DEMO-001" required><label>Nama alias</label><input name="name" placeholder="Subjek A" required><label>Usia (opsional)</label><input name="age" type="number" min="1" max="120"><button>Simpan</button></form></section>
+<section class="card"><h2>Mulai pemeriksaan demo</h2><form method="post" action="/exams/start"><label>Pilih pasien</label><select name="patient_id" required>{% for p in patients %}<option value="{{p.id}}">{{p.code}} — {{p.name}}</option>{% endfor %}</select><button {% if not patients %}disabled{% endif %}>Mulai sesi</button></form><p class="muted small">Sesi dibuat dari dashboard. Masukkan ID sesi ke firmware ESP32.</p></section>
+</div>
+<section class="card"><div class="section-title"><h2>Riwayat sesi</h2></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Pasien demo</th><th>Mulai</th><th>Status</th><th>Laporan</th></tr></thead><tbody>{% for e in exams %}<tr><td>#{{e.id}}</td><td>{{e.patient.code}} — {{e.patient.name}}</td><td>{{e.started_at.strftime('%d/%m/%Y %H:%M')}}</td><td><span class="pill">{{e.status}}</span></td><td><a href="/exam/{{e.id}}/pdf">PDF</a></td></tr>{% else %}<tr><td colspan="5">Belum ada sesi.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
